@@ -6,8 +6,6 @@
     <title>LilNASX</title>
 
     <style>
-        /* 🌷 PIXEL ART GARDEN BACKGROUND 🌷 */
-
         body {
             background-color: #b9d9f0;
             background-image:
@@ -32,8 +30,6 @@
             overflow: hidden;
             font-family: 'Comic Sans MS', cursive;
         }
-
-        /* Pixel garden sparkles */
         body::before {
             content: "";
             position: fixed;
@@ -49,9 +45,6 @@
 
             background-size: 130px 130px;
         }
-
-        /* ORIGINAL CALCULATOR CSS */
-
         .calc-wrapper {
             background: #222;
             padding: 20px;
@@ -172,18 +165,13 @@
     const eqBtn = document.getElementById('equal-btn');
 
     function add(val) {
-        // Fat Finger: 15% chance to type a random number
         if (typeof val === 'number' && Math.random() > 0.85) {
             val = Math.floor(Math.random() * 10);
         }
-
         currentInput += val;
         screen.innerText = currentInput;
-
-        // Move the calculator slightly on every click
         frame.style.transform = `translate(${Math.random()*10-5}px, ${Math.random()*10-5}px) rotate(${Math.random()*4-2}deg)`;
     }
-
     function solve() {
         if (!currentInput) {
             triggerRoast("DO SOMETHING.DO NOT SIT IDEL");
@@ -193,8 +181,6 @@
         try {
             let result = eval(currentInput);
             const original = currentInput;
-
-            // --- THE ROAST ENGINE ---
             if (original === "2+2" || original === "2*2") {
                 triggerRoast("REALLY? 4. GO TO SCHOOL.");
             }
@@ -214,7 +200,6 @@
                 triggerRoast("TOO EASY. TRY HARDER.");
             }
             else {
-                // The Chaos Tax (Adds random decimals)
                 result = result + (Math.random() * 0.1337);
                 screen.innerText = result.toFixed(4);
             }
@@ -243,23 +228,23 @@
         const chance = Math.random();
 
         if (chance > 0.8) {
-            // Success (20%)
+        
             currentInput = "";
             screen.innerText = "0";
             alert("System: Fine, I'll clear it this once.");
         }
         else if (chance > 0.5) {
-            // Fake Success (30%)
+  
             screen.innerText = "0";
             alert("Memory Wipe Successful*");
         }
         else if (chance > 0.2) {
-            // Insult (30%)
+       
             const insults = ["NO", "MAKE ME", "LOCKED", "PAY $5", "NAH"];
             triggerRoast(insults[Math.floor(Math.random() * insults.length)]);
         }
         else {
-            // Double the trouble (20%)
+           
             currentInput += currentInput;
             screen.innerText = "DUPLICATING DATA...";
             setTimeout(() => {
@@ -268,7 +253,7 @@
         }
     }
 
-    // The Evasive Equal Button
+
     eqBtn.addEventListener('mouseenter', () => {
         if (Math.random() > 0.5) {
             const x = Math.random() * 100 - 50;
